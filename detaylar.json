@@ -1,0 +1,22 @@
+[
+  {
+    "task_id": 1,
+    "aciklama": "Enkaz çalışmalarına destek verecek, tercihen AFAD veya AKUT eğitimi almış gönüllüler aranıyor. Eldiven, baret ve reflektörlü yelek bölgede temin edilecektir. Vardiyalı çalışma yapılacaktır, lütfen hazırlıklı gelin."
+  },
+  {
+    "task_id": 2,
+    "aciklama": "Bölgeye yeni ulaşan tırlardaki gıda kolilerinin çadır kentlere hızlıca dağıtımı için fiziksel gücü yerinde ekip arkadaşları gereklidir. Gönüllülere günlük 3 öğün sıcak yemek desteği sağlanacaktır."
+  },
+  {
+    "task_id": 3,
+    "aciklama": "Kış şartlarına uygun 50 adet sahra çadırının kurulumu yapılacaktır. Kurulum şeması ve gerekli tüm teknik aletler alanda mevcuttur. Daha önce kamp tecrübesi olan veya teknik el becerisi bulunanlar tercih sebebidir."
+  },
+  {
+    "task_id": 4,
+    "aciklama": "Bölgedeki sahra hastanesine bağış olarak ulaşan ilaçların tasnifi, barkodlanması ve son kullanma tarihi kontrolü yapılacaktır. Sağlık personeli, eczacılar veya sağlık bölümü öğrencileri önceliklidir."
+  },
+  {
+    "task_id": 5,
+    "aciklama": "Gelen kışlık kıyafetlerin (mont, bot, battaniye) yaş ve cinsiyete göre ayrılması, paketlenmesi ve dağıtıma hazır hale getirilmesi gerekmektedir. Kapalı bir spor salonunda, güvenli bir ortamda çalışılacaktır."
+  }
+]

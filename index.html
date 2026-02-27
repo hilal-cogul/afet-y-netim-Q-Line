@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- Sayfanın karakter seti ve mobil uyumluluk için meta etiketleri -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afet ve Kriz Yönetimi Platformu</title>
+    <!-- CSS dosyasını bağlama -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Çevrimdışı mod için uyarı bandı -->
+    <div id="offline-banner" class="offline-banner hidden">
+        ⚠️ İnternet bağlantınız koptu. Çevrimdışı moddasınız, sistemdeki son kayıtlı veriler gösteriliyor.
+    </div>
+
+    <header class="main-header">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+            <div>
+                <!-- Başlık ve açıklama -->
+                <h1>Afet Koordinasyon Merkezi</h1>
+                <p>Güncel yardım talepleri ve kriz anı görev yönetimi</p>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <!-- Yeni ilan ekleme ve tema değiştirme butonları -->
+                <button class="add-btn" onclick="openAddModal()">+ Yeni İlan Ekle</button>
+                <button id="theme-toggle" class="theme-btn" title="Pil Tasarrufu / Karanlık Mod">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="filters-section">
+            <div class="search-container">
+                <!-- Arama çubuğu (detaylar eksik) -->
+                <input type="text" id="search-input" placeholder="İlanlarda veya konumlarda ara (Örn: Çadır, Hatay, Kan...)">
+            </div>
+            <h3>Kategoriler</h3>
+            <div id="category-filters" class="filter-buttons">
+                <!-- Kategori filtreleme butonları (dinamik olarak oluşturuluyor) -->
+                <button class="filter-btn active" data-category="all">🌐 Tümü</button>
+            </div>
+        </section>
+
+        <div class="content-wrapper">
+            <section class="tasks-section">
+                <!-- Görev listesi (dinamik olarak dolduruluyor) -->
+                <h2>Güncel İlanlar</h2>
+                <div id="task-list" class="task-grid"></div>
+            </section>
+
+            <aside class="my-tasks-section">
+                <!-- Kullanıcının üstlendiği görevler -->
+                <h2>Üstlendiğim Görevler</h2>
+                <div id="my-task-list" class="my-task-list"></div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Görev detaylarını gösteren modal -->
+    <div id="task-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title">Görev Başlığı</h3>
+            <p class="modal-location" id="modal-location">📍 Konum</p>
+            <div class="modal-details">
+                <!-- Görev detayları (dinamik olarak dolduruluyor) -->
+                <h4>Gereksinimler ve Detaylar:</h4>
+                <p id="modal-description">Açıklama burada yer alacak...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Yeni ilan ekleme modalı -->
+    <div id="add-task-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAddModal()">&times;</span>
+            <h3 style="margin-bottom: 20px; color: var(--primary-color);">Yeni İlan / Talep Oluştur</h3>
+            <form id="add-task-form">
+                <!-- Form alanları (detaylar eksik) -->
+                <div class="form-group">
+                    <label>Başlık</label>
+                    <input type="text" id="new-title" placeholder="Örn: Acil Çadır İhtiyacı" required>
+                </div>
+                <div class="form-group" style="display: flex; gap: 10px;">
+                    <div style="flex: 1;">
+                        <label>Tip</label>
+                        <select id="new-tip" required>
+                            <option value="ihtiyac">İhtiyaç</option>
+                            <option value="destek">Destek</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Kategori</label>
+                        <select id="new-category" required>
+                            <option value="gida">Gıda</option>
+                            <option value="barinma">Barınma</option>
+                            <option value="saglik">Sağlık</option>
+                            <option value="hayvanlar">Hayvanlar</option>
+                            <option value="egitim">Eğitim</option>
+                            <option value="esya">Eşya</option>
+                            <option value="psikoloji">Psikoloji</option>
+                            <option value="lojistik">Lojistik</option>
+                            <option value="cocuk">Çocuk</option>
+                            <option value="is">İş / İstihdam</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" style="display: flex; gap: 10px;">
+                    <div style="flex: 2;">
+                        <label>Konum</label>
+                        <input type="text" id="new-location" placeholder="Örn: Hatay / Antakya" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Süre (Gün)</label>
+                        <input type="number" id="new-expiry" min="1" max="30" value="3" title="İlan kaç gün yayında kalsın?" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Detaylı Açıklama</label>
+                    <textarea id="new-desc" rows="3" placeholder="Gereksinimleri ve detayları buraya yazın..." required></textarea>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="new-acil">
+                    <label for="new-acil" style="color: var(--danger-color); font-weight: bold; cursor: pointer;">🚨 Bu acil bir durumdur!</label>
+                </div>
+                <button type="submit" class="submit-btn">İlanı Yayınla</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <!-- Footer içeriği (detaylar eksik) -->
+                <h4>🚨 Acil Durum Numaraları</h4>
+                <ul>
+                    <li><strong>112</strong> - Tek Acil Çağrı Merkezi</li>
+                    <li><strong>122</strong> - AFAD</li>
+                    <li><strong>155</strong> - Polis İmdat</li>
+                    <li><strong>156</strong> - Jandarma</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <!-- Faydalı Linkler -->
+                <h4>📍 Faydalı Linkler</h4>
+                <ul>
+                    <li><a href="https://www.afad.gov.tr/" target="_blank">AFAD Resmi Web Sitesi</a></li>
+                    <li><a href="http://www.kizilay.org.tr/" target="_blank">Türk Kızılayı</a></li>
+                    <li><a href="https://cbs.afad.gov.tr/" target="_blank">E-Devlet Toplanma Alanları</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <!-- Proje hakkında -->
+                <h4>💻 Proje Hakkında</h4>
+                <p>Bu platform, afet ve kriz anlarında sivil dayanışmayı ve hızlı koordinasyonu sağlamak amacıyla <strong>Hilal</strong> tarafından bitirme/dönem projesi olarak geliştirilmiştir.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Afet Koordinasyon Merkezi. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript dosyalarını bağlama -->
+    <script src="storage.js"></script>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
